@@ -1,0 +1,504 @@
+
+@font-face {
+  font-family: 'Pulp';
+  src: url("font/valvepulp-bold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: bold
+}
+
+@font-face {
+  font-family: "Radiance";
+  src: url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance.eot");
+  src: url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance.eot?#iefix") format("embedded-opentype"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance.woff") format("woff"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance.ttf") format("truetype"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance.svg#ywftsvg") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Occult';
+  src: url("font/valveoracle-semibold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: bold
+}
+
+@font-face {
+  font-family: 'Occult';
+  src: url("font/valveoracle-medium.ttf") format("truetype");
+  font-weight: 600;
+  font-style: medium
+}
+
+@font-face {
+  font-family: 'Occult';
+  src: url("font/valveoracle-thin.ttf") format("truetype");
+  font-weight: 400;
+  font-style: thin
+}
+
+@font-face {
+  font-family: 'Reaver';
+  src: url("font/reaver-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal
+}
+
+@font-face {
+  font-family: 'Reaver Bold';
+  src: url("font/reaver-bold.otf") format("opentype");
+  font-weight: 600;
+  font-style: bold
+}
+
+@font-face {
+  font-family: "Retail";
+  src: url("font/retaildemo-regular.ttf");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Retail";
+  src: url("font/retaildemo-bold.ttf");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Retail";
+  src: url("font/retaildemo-semibold.ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Retail";
+  src: url("font/retaildemo-medium.ttf");
+  font-weight: medium;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: "Radiance";
+  src: url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-bold.eot");
+  src: url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-bold.eot?#iefix") format("embedded-opentype"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-bold.woff") format("woff"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-bold.ttf") format("truetype"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-bold.svg#ywftsvg") format("svg");
+  font-weight: 900;
+  font-style: normal
+}
+
+@font-face {
+  font-family: "Radiance";
+  src: url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-semibold.eot");
+  src: url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-semibold.eot?#iefix") format("embedded-opentype"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-semibold.woff") format("woff"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-semibold.ttf") format("truetype"), url("https://cdn.akamai.steamstatic.com/apps/dota2/fonts/radiance-semibold.svg#ywftsvg") format("svg");
+  font-weight: 700;
+  font-style: normal
+}
+
+@font-face {
+  font-family: "Open Sans Thai";
+  src: url("notosansthai-regular.ttf");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans Thai";
+  src: url("notosansthai-light.ttf");
+  font-weight: 400;
+  font-style: light;
+}
+
+@font-face {
+  font-family: "Open Sans Thai";
+  src: url("notosansthai-bold.ttf");
+  font-weight: 600;
+  font-style: bold
+}
+
+.HP {
+  background: url("images/NewStuff/bg_texture.jpg");
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+}
+
+
+.HeaderOrangeBox {
+box-sizing: border-box;
+
+position: absolute;
+width: 259.14px;
+height: 50px;
+left: 95px;
+top: 95px;
+font-weight: bold;
+background: #DA5A29;
+transform: matrix(1, -0.02, -0.16, 0.99, 0, 0);
+
+
+}
+
+
+
+
+.HeaderText {
+position: absolute;
+width: 357px;
+height: 20px;
+left: 109.22px;
+top: 52.34px;
+font-weight: bold;
+font-family: "Occult",sans-serif;
+
+font-size: 35px;
+line-height: 80px;
+
+}
+
+
+.HeaderContainer {
+color: #000000;
+font-weight: bold;
+transform: rotate(-0.49deg);
+
+}
+
+.LogoBody {
+  width: 10%;
+}
+
+.DLLogo {
+position: absolute;
+width: 459px;
+height: 76px;
+left: 95px;
+top: 29px;
+background-size: contain;
+background-repeat: no-repeat;
+background-image: url(images/logo/deadlocklogo_v2.png);
+}
+
+
+.HeaderHeroContainer {
+  position: relative;
+  width: fit-content;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-1deg);
+}
+
+.HeadTop {
+  margin-right: 1050px;
+  display: block;
+}
+
+.HeaderHeroBG {
+    width: 96%;
+    height: 70%;
+    transform: skew(-10deg);
+    background-color: #da5a29;
+    position: absolute;
+    z-index: 1;
+    display: block;
+}
+
+.HeaderHeroH2 {
+  z-index: 10;
+  position: relative;
+  padding: 20px 50px;
+  color: #070707;
+  line-height: 70px;
+  max-width: 95vw;
+  text-align: center;
+  font-size: 64px;
+  font-weight: bold;
+  margin-block: 0;
+  font-family: "Occult",sans-serif;
+}
+
+.HeroBar {
+
+
+position: absolute;
+width: 347px;
+height: 54px;
+left: 91px;
+top: 381px;
+padding-left: 15px;
+  font-size: 25px;
+  font-weight: bold;
+    font-family: "Occult",sans-serif;
+    color: aliceblue;
+      letter-spacing: 1.2px;
+
+background: #3B2F2F;
+border: 6px solid #2D2121;
+
+}
+
+#HeroScenePanel {
+  -webkit-mask-image: linear-gradient(to top, transparent 5%, black 20%);
+  mask-image: linear-gradient(to top, transparent 5%, black 20%);
+}
+
+#RightPanel {
+  margin-top: -30px;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  margin-left: -10px;
+  z-index: -1;
+  padding-bottom: 350px;
+  display: flex;
+  justify-content:flex-end;
+}
+
+.imagesize {
+  width: 900px;
+  display: flex;
+  
+  justify-content:flex-end;
+}
+
+.CorrectText {
+  font-weight: bold;
+font-family: "Occult",sans-serif;
+color: chartreuse;
+
+	animation-name: TagGroove1;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+    text-align: center;
+    align-content: center;
+
+font-size: 35px;
+line-height: 80px;
+align-self: center;
+display: flex;
+margin-left: 105px;
+
+}
+
+.IncorrectText {
+  font-weight: bold;
+font-family: "Occult",sans-serif;
+color: red;
+
+	animation-name: TagGroove1;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+      text-align: center;
+    align-content: center;
+    align-self: center;
+
+font-size: 35px;
+line-height: 80px;
+display: flex;
+margin-left: 100px;
+
+}
+
+
+.InputisReq {
+    font-weight: bold;
+font-family: "Occult",sans-serif;
+color: red;
+
+	animation-name: TagGroove1;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+    text-align: center;
+
+font-size: 35px;
+line-height: 80px;
+text-align: center;
+align-self: center;
+margin-left: 33px;
+}
+
+#CorrectText {
+  position: absolute;
+  left: 104px;
+  top: 275px;
+  text-align: center;
+  align-items: center;
+  display: flex;
+  width: 350px;
+}
+
+.newbox {
+  position: absolute;
+  top: 400px;
+  left: 40px;
+   cursor: pointer;
+
+}
+
+.addleft {
+  padding-left: 40px;
+
+}
+
+.Num {
+  font-family: Pulp;
+  font-size: 37px;
+  color: white;
+  display: inline-block;
+  padding: 25px;
+  align-content: center;
+}
+
+.Num2 {
+  font-family: Pulp;
+  font-size: 37px;
+  color: gray;
+  display: inline-block;
+  padding: 25px;
+  align-content: center;
+}
+
+.ContainerScore {
+  margin-left: 27px;
+  margin-top: -20px;
+}
+
+.Scoreboard {
+  background: url(images/survey_bg_psd.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 20%;
+  height: 20%;
+  top: 550px;
+  position: fixed;
+}
+
+
+#btn1 {
+      background-color: #da5a29;
+      width: 50px;
+      height: 50px;
+      border-radius: 2px;
+      background-image: url(images/check.png);
+      background-repeat: no-repeat;
+      background-size: 70%;
+      background-position: center;
+      border: 0;
+      transition: 0.3s;
+      position: absolute;
+      left: 480px;
+      top: 390px;
+      display: block;
+      visibility: visible;
+}
+#ButtonRetry {
+  visibility: hidden;
+}
+#btn1:hover {
+    transition: 0.3s;
+    background-size: 90%;
+}
+
+.AiFooter {
+  opacity: 0.1;
+  color: gray;
+  font-family: Pulp, sans-serif;
+  position: absolute;
+  top: 670px;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #00ffcc;
+  box-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
+}
+
+@keyframes TagGroove1
+{
+	0%
+	{
+		transform: rotateZ(-3deg);
+	}
+	
+	25%
+	{
+		transform: rotateZ(-3deg);
+	}
+	
+	26%
+	{
+		transform: rotateZ(2deg);
+	}
+	
+	50%
+	{
+		transform: rotateZ(2deg);
+	}
+	
+	51%
+	{
+		transform: rotateZ(-1deg);
+	}
+	
+	75%
+	{
+		transform: rotateZ(-1deg);
+	}
+	
+	76%
+	{
+		transform: rotateZ(0deg);
+	}
+	
+	100%
+	{
+		transform: rotateZ(0deg);
+	}
+	
+}
+
+@keyframes TagGroove2
+{
+	0%
+	{
+		transform: rotateZ(4deg);
+	}
+	
+	25%
+	{
+		transform: rotateZ(4deg);
+	}
+	
+	26%
+	{
+		transform: rotateZ(-1deg);
+	}
+	
+	50%
+	{
+		transform: rotateZ(-1deg);
+	}
+	
+	51%
+	{
+		transform: rotateZ(0deg);
+	}
+	
+	75%
+	{
+		transform: rotateZ(0deg);
+	}
+	
+	76%
+	{
+		transform: rotateZ(2deg);
+	}
+	
+	100%
+	{
+		transform: rotateZ(2deg);
+	}
+	
+}

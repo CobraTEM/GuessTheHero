@@ -1,0 +1,176 @@
+[
+  {
+    "name": "Test",
+    "images": {
+      "selection_image": "images/ingame/Yamato_Render.png"
+    }
+  },
+  {
+    "name": "Abrams",
+    "images": {
+      "selection_image": "images/ingame/Abrams_Render.png"
+    }
+  },
+  {
+    "name": "Apollo",
+    "images": {
+      "selection_image": "images/ingame/Apollo_Render.png"
+    }
+  },
+  {
+    "name": "Bebop",
+    "images": {
+      "selection_image": "images/ingame/Bebop_Render.png"
+    }
+  },
+  {
+    "name": "Billy",
+    "images": {
+      "selection_image": "images/ingame/Billy_Render.png"
+    }
+  },
+    {
+    "name": "Calico",
+    "images": {
+      "selection_image": "images/ingame/Calico_Render.png"
+    }
+  },
+  {
+    "name": "Celeste",
+    "images": {
+      "selection_image": "images/ingame/Celeste_Render.png"
+    }
+  },
+  {
+    "name": "Doorman",
+    "images": {
+      "selection_image": "images/ingame/The_Doorman_Render.png"
+    }
+  },
+  {
+    "name": "Drifter",
+    "images": {
+      "selection_image": "images/ingame/Drifter_Render.png"
+    }
+  },
+    {
+    "name": "Dynamo",
+    "images": {
+      "selection_image": "images/ingame/Dynamo_Render.png"
+    }
+  },
+  {
+    "name": "Graves",
+    "images": {
+      "selection_image": "images/ingame/Graves_Render.png"
+    }
+  },
+  {
+    "name": "Grey Talon",
+    "images": {
+      "selection_image": "images/ingame/Grey_Talon_Render.png"
+    }
+  },
+  {
+    "name": "Haze",
+    "images": {
+      "selection_image": "images/ingame/Haze_Render.png"
+    }
+  },
+    {
+    "name": "Holliday",
+    "images": {
+      "selection_image": "images/ingame/Holliday_Render.png"
+    }
+  },
+  {
+    "name": "Infernus",
+    "images": {
+      "selection_image": "images/ingame/Infernus_Render.png"
+    }
+  },
+  {
+    "name": "Ivy",
+    "images": {
+      "selection_image": "images/ingame/Ivy_Render.png"
+    }
+  },
+  {
+    "name": "Kelvin",
+    "images": {
+      "selection_image": "images/ingame/Kelvin_Render.png"
+    }
+  },
+    {
+    "name": "Lady Geist",
+    "images": {
+      "selection_image": "images/ingame/Lady_Geist_Render.png"
+    }
+  },
+  {
+    "name": "Lash",
+    "images": {
+      "selection_image": "images/ingame/Lash_Render.png"
+    }
+  },
+  {
+    "name": "Mcginnis",
+    "images": {
+      "selection_image": "images/ingame/McGinnis_Render.png"
+    }
+  },
+  {
+    "name": "Mina",
+    "images": {
+      "selection_image": "images/ingame/Mina_Render.png"
+    }
+  },
+  {
+    "name": "Mirage",
+    "images": {
+      "selection_image": "images/ingame/Mirage_Render.png"
+    }
+  },
+    {
+    "name": "Mo and Krill",
+    "images": {
+      "selection_image": "images/ingame/Mo_&_Krill_Render.png"
+    }
+  },
+  {
+    "name": "Paige",
+    "images": {
+      "selection_image": "images/ingame/Paige_Render.png"
+    }
+  },
+  {
+    "name": "Paradox",
+    "images": {
+      "selection_image": "images/ingame/Paradox_Render.png"
+    }
+  },
+  {
+    "name": "Pocket",
+    "images": {
+      "selection_image": "images/ingame/Pocket_Render.png"
+    }
+  },
+  {
+    "name": "Rem",
+    "images": {
+      "selection_image": "images/ingame/Rem_Render.png"
+    }
+  },
+    {
+    "name": "Seven",
+    "images": {
+      "selection_image": "images/ingame/Seven_Render.png"
+    }
+  },
+  {
+    "name": "Shiv",
+    "images": {
+      "selection_image": "images/ingame/Shiv_Render.png"
+    }
+  }
+]
