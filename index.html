@@ -28,16 +28,17 @@
         <div id="HeroScenePanel">
     </div>
     <div class="Scoreboard">
-      <div class="ContainerScore">
-      <div class="Num2">L</div>
-      <div class="Num2">W</div>
-      <div class="Num2">S</div>
-      </div>
-      <div class="ContainerScore">
-      <div id="Val1" class="Num">0</div>
-      <div id="Val2" class="Num">0</div>
-      <div id="Val3" class="Num">0</div>
-      </div>
+      <table class="ContainerScore">
+        <tr>
+      <td style="text-align: center;" class="Num2">L</td>
+      <td style="text-align: center;" class="Num2">W</td>
+      <td style="text-align: center;" class="Num2">S</div>
+        </tr>
+        <tr>
+      <td style="text-align: center;" id="Val1" class="Num">0</td>
+      <td style="text-align: center;" id="Val2" class="Num">0</td>
+      <td style="text-align: center;" id="Val3" class="Num">0</td>
+      </tr>
     </div>
  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script>
@@ -63,6 +64,7 @@
    AddHeroRender(Id);
     
     AOS.init();
+    
 
 const checker = document.getElementById('btn1');
 
@@ -135,6 +137,9 @@ async function CheckHero(Id, heroinput, check) {
              firstblood.volume = 0.5;
              correctanswer.innerHTML++;
              streak.innerHTML++;
+             streak.classList.add("playAnimBig");
+             correctanswer.classList.add("playAnimBig");
+             setTimeout(PlayAnimTag, 1000);
              if(streakinternal == 9)
              {
                streakinternal = 1;
@@ -174,14 +179,18 @@ async function CheckHero(Id, heroinput, check) {
              death.volume = 0.5;
           incorrectanswer.innerHTML++;
           streak.innerHTML = 0;
+          if(streakinternal > 0)
+          {
+            streak.classList.add("playAnimFail");
+            setTimeout(PlayAnimTag, 1500);
+          }
           streakinternal = 0;
+
+
         
   }
 
-               firstblood.onended = function () {
-                      menumusic.play();
-                      menumusic.currentTime = 0.0;
-            }
+
 
   if(gone == 1)
   {
@@ -214,6 +223,14 @@ twigger2.addEventListener('click', event => {
         }
 }
 
+function PlayAnimTag() {
+    streak.classList.remove("playAnimBig");
+    streak.classList.remove("playAnimFail");
+    correctanswer.classList.remove("playAnimBig");
+    correctanswer.classList.add("playAnim");
+    streak.classList.add("playAnim");
+}
+
     function NewRoster(totalCount) {
     Id = Math.ceil(Math.random() * totalCount);
     console.log(Id);
@@ -225,6 +242,9 @@ twigger2.addEventListener('click', event => {
     document.getElementById('heroname').value = '';
     document.getElementById('heroname').innerHTML = '';
     heroinput = "";
+        correctanswer.classList.add("playAnim");
+    streak.classList.add("playAnim");
+    incorrectanswer.classList.add("playAnim");
 }
 
   </script>

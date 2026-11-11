@@ -346,8 +346,11 @@ margin-left: 33px;
   font-size: 37px;
   color: white;
   display: inline-block;
-  padding: 25px;
+  margin: 15px;
+  margin-top: -8px;
   align-content: center;
+  text-align: center;
+  width: 50px;
 }
 
 .Num2 {
@@ -355,13 +358,16 @@ margin-left: 33px;
   font-size: 37px;
   color: gray;
   display: inline-block;
-  padding: 25px;
+  margin: 15px;
+  margin-top: -8px;
   align-content: center;
+  text-align: center;
+    width: 50px;
 }
 
 .ContainerScore {
-  margin-left: 27px;
-  margin-top: -20px;
+  margin-left: 14px;
+  margin-top: 16px;
 }
 
 .Scoreboard {
@@ -415,6 +421,25 @@ input:focus {
   box-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
 }
 
+.playAnim {
+	animation-name: TagGroove1;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+}
+
+
+.playAnimBig {
+	animation-name: scaleAnim;
+	animation-duration: 1s;
+	animation-iteration-count: 1;
+}
+
+.playAnimFail {
+	animation-name: FailedStreak;
+	animation-duration: 1s;
+	animation-iteration-count: 1;
+}
+
 @keyframes TagGroove1
 {
 	0%
@@ -455,6 +480,50 @@ input:focus {
 	100%
 	{
 		transform: rotateZ(0deg);
+	}
+	
+}
+
+@keyframes scaleAnim
+{
+	0%
+	{
+		transform: scale(1);
+	}
+	50%
+	{
+		transform: scale(2);
+	}
+	100%
+	{
+		transform: scale(1);
+	}
+	
+}
+
+@keyframes FailedStreak
+{
+	0%
+	{
+    color: white;
+	  transform: translate(0px, 0px);
+	}
+  25%
+  {
+    transform: translate(3px, 0px);
+  }
+	50%
+	{
+		color: red;
+	}
+  75%
+	{
+		transform: translate(-3px, 0px);
+	}
+	100%
+	{
+	  transform: translate(0px, 0px);
+    color: white;
 	}
 	
 }
