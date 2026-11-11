@@ -172,5 +172,65 @@
     "images": {
       "selection_image": "images/ingame/Shiv_Render.png"
     }
+  },
+  {
+    "name": "Silver",
+    "images": {
+      "selection_image": "images/ingame/Silver_Render.png"
+    }
+  },
+  {
+    "name": "Sinclair",
+    "images": {
+      "selection_image": "images/ingame/Sinclair_Render.png"
+    }
+  },
+  {
+    "name": "Venator",
+    "images": {
+      "selection_image": "images/ingame/Venator_Render.png"
+    }
+  },
+    {
+    "name": "Victor",
+    "images": {
+      "selection_image": "images/ingame/Victor_Render.png"
+    }
+  },
+  {
+    "name": "Vindicta",
+    "images": {
+      "selection_image": "images/ingame/Vindicta_Render.png"
+    }
+  },
+  {
+    "name": "Viscous",
+    "images": {
+      "selection_image": "images/ingame/Viscous_Render.png"
+    }
+  },
+  {
+    "name": "Vyper",
+    "images": {
+      "selection_image": "images/ingame/Vyper_Render.png"
+    }
+  },
+  {
+    "name": "Warden",
+    "images": {
+      "selection_image": "images/ingame/Warden_Render.png"
+    }
+  },
+    {
+    "name": "Wraith",
+    "images": {
+      "selection_image": "images/ingame/Wraith_Render.png"
+    }
+  },
+  {
+    "name": "Yamato",
+    "images": {
+      "selection_image": "images/ingame/Yamato_Render.png"
+    }
   }
 ]
