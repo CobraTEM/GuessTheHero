@@ -6,247 +6,46 @@
   <title>Deadlock - Guess The Hero</title>
   <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" type="text/css" href="aos.css">
-  <script type="text/javascript" src="index.js"></script>
-  <script type="text/javascript" src="aos.js"></script>
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   <meta charset="utf-8">
   <meta name="description" content="Deadlock Guess The Hero" />
 </head>
 
 <body class="HP">
-    <div class="DLLogo"></div>
-    <div class="HeaderContainer">
-        <div class="HeaderOrangeBox"></div>
-        <h2 class="HeaderText">Guess The Hero</h2>
-    </div>
-        <div id="CorrectText"></div>
-        <input autocomplete="off" placeholder="Enter Hero Name..." class="HeroBar" type="text" id="heroname">
-         <button id="btn1" type="submit" value="Submit"></button>
-        <div id="ButtonRetry"></div>
-        <h2 class="AiFooter">No Generative AI was used in the making of this project :D</h2>
-    <div id="RightPanel">
-        <div id="HeroScenePanel">
+  <div class="DLLogo"></div>
+  <div class="HeaderContainer2">
+    <div class="HeaderOrangeBox2"></div>
+    <h2 class="HeaderText2">Guess The Hero</h2>
+  </div>
+  <div id="CorrectText"></div>
+  <input autocomplete="off" placeholder="Enter Hero Name..." class="HeroBar" type="text" id="heroname">
+  <button id="btn1" type="submit" value="Submit"></button>
+  <div id="ButtonRetry"></div>
+  <div class="HardModeContainer">
+    <div class="HardModeText">Hard Mode</div>
+    <div id="btnhard" class="HardModeImage"></div>
+  </div>
+ <!--<h2 class="AiFooter">No Generative AI was used in the making of this project :D</h2>--> 
+  <div id="RightPanel">
+    <div id="HeroScenePanel">
     </div>
     <div class="Scoreboard">
       <table class="ContainerScore">
         <tr>
-      <td style="text-align: center;" class="Num2">L</td>
-      <td style="text-align: center;" class="Num2">W</td>
-      <td style="text-align: center;" class="Num2">S</div>
-        </tr>
-        <tr>
+          <td style="text-align: center;" class="Num2">L</td>
+          <td style="text-align: center;" class="Num2">W</td>
+          <td style="text-align: center;" class="Num2">S
+    </div>
+    </tr>
+    <tr>
       <td style="text-align: center;" id="Val1" class="Num">0</td>
       <td style="text-align: center;" id="Val2" class="Num">0</td>
       <td style="text-align: center;" id="Val3" class="Num">0</td>
-      </tr>
-    </div>
- <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script>
-    const menumusic = new Audio("audio/music_brawl_draft_95bpm.mp3");
-    menumusic.play();
-    menumusic.volume = 0.3;
-    var totalCount = 38;
-    const incorrectanswer = document.getElementById("Val1");
-    const correctanswer = document.getElementById("Val2");
-    const streak = document.getElementById("Val3");
-    let streakinternal = 0;
-    NewRoster(totalCount);
-
-    const heroName = document.querySelector(".HeroBar");
-    const heroes = heroName.value;
-    var heroinput = "";
-         const liveInput = document.getElementById('heroname');
-  liveInput.addEventListener('input', (e) => {
-
-    heroinput = e.target.value;
-    console.log('Live value:', e.target.value);
-  });
-   AddHeroRender(Id);
-    
-    AOS.init();
-    
-
-const checker = document.getElementById('btn1');
-
-checker.addEventListener('click', event => {
-  checker.disabled = true;
-  console.log('button clicked');
-  CheckHero(Id, heroinput, checks);
-});
-
-function startMainMusic()
-{
-      menumusic.play();
-      menumusic.currentTime = 0.0;
-}
-
-
-
-
-
-async function AddHeroRender(Id) {
-
-        try {
-
-          const response = await fetch("heroes.json");
-          const hero = await response.json();
-  
-          let list = document.querySelector("#HeroScenePanel");
-  
-          let out = `      <img data-aos="fade-left" data-aos-duration="2000"  data-aos-anchor-placement="right-bottom" class="imagesize" src="${hero[Id].images.selection_image}">      `
-          list.innerHTML = out;
-    
-  
-        }
-        catch(error){
-          console.error(error);
-        }
-  
-      }
-
-  var checks = 0;
-
-  const rosteraudioArray = ["audio/music_stinger_ks_01.mp3", "audio/music_stinger_ks_02.mp3", "audio/music_stinger_ks_03.mp3", 
-  "audio/music_stinger_ks_04.mp3", "audio/music_stinger_ks_05.mp3", "audio/music_stinger_ks_06.mp3", 
-  "audio/music_stinger_ks_07.mp3", "audio/music_stinger_ks_08.mp3", "audio/music_stinger_ks_09.mp3", 
-  "audio/music_stinger_ks_10.mp3"];  
-
-async function CheckHero(Id, heroinput, check) {
-
-          try {
-          document.getElementById('CorrectText').style.visibility = "visible";
-          const response = await fetch("heroes.json");
-          const hero = await response.json();
-          console.log(heroinput);
-          console.log(hero[Id].name);
-          console.log(check);
-          var gone = 0;
-          var death = new Audio("audio/music_stinger_player_death.mp3");
-          var firstblood = new Audio(rosteraudioArray[streakinternal]);
-          var respawn = new Audio("audio/music_stinger_player_respawn.mp3");
-
-  if (heroinput.localeCompare( hero[Id].name, undefined, { sensitivity: 'accent' }) === 0)
-  {
-             document.getElementById('btn1').style.visibility = "hidden";
-             menumusic.pause();
-             let list = document.querySelector("#CorrectText");
-  
-             let out = `           <h2 class="CorrectText">Correct</h2>   `
-             list.innerHTML = out;
-             firstblood.play();
-             firstblood.volume = 0.5;
-             correctanswer.innerHTML++;
-             streak.innerHTML++;
-             streak.classList.add("playAnimBig");
-             correctanswer.classList.add("playAnimBig");
-             setTimeout(PlayAnimTag, 1000);
-             if(streakinternal == 9)
-             {
-               streakinternal = 1;
-             }
-             else
-             {
-               streakinternal += 1;
-             }
-
-
-          gone = 1;
-  }
-  else if (heroinput === "")
-  {
-          let list = document.querySelector("#CorrectText");
-  
-          let out = `           <h2 class="InputisReq">Input is required!</h2>   `
-          list.innerHTML = out;  
-          gone = 0;
-          checker.disabled = false;
-          
-  }
-  else
-  {
-         document.getElementById('btn1').style.visibility = "hidden";
-          menumusic.pause();
-          let list = document.querySelector("#CorrectText");
-  
-          let out = `           <h2 class="IncorrectText">Incorrect</h2>   `
-          list.innerHTML = out;
-          gone = 1;
-          checks = checks + 1;
-          console.log(checks);
-             death.play();
-             respawn.pause();
-             firstblood.pause();
-             death.volume = 0.5;
-          incorrectanswer.innerHTML++;
-          streak.innerHTML = 0;
-          if(streakinternal > 0)
-          {
-            streak.classList.add("playAnimFail");
-            setTimeout(PlayAnimTag, 1500);
-          }
-          streakinternal = 0;
-
-
-        
-  }
-
-
-
-  if(gone == 1)
-  {
-          let list2 = document.querySelector("#ButtonRetry");
-  
-          let out = `               <div class="HeaderContainer newbox">
-        <div id="trig1" class="HeaderOrangeBox"></div>
-        <h2  id="trig2" class="HeaderText addleft">Continue</h2>
-    </div> `
-          list2.innerHTML = out;   
-const twigger = document.getElementById('trig1');
-const twigger2 = document.getElementById('trig2');
-       document.getElementById('ButtonRetry').style.visibility = "visible"; 
-
-twigger.addEventListener('click', event => {
-  console.log('button clicked');
-  checker.disabled = false;
-  NewRoster(totalCount);
-});
-
-twigger2.addEventListener('click', event => {
-  console.log('button clicked');
-  checker.disabled = false;
-  NewRoster(totalCount);
-});
-  }
-        }
-        catch(error){
-          console.error(error);
-        }
-}
-
-function PlayAnimTag() {
-    streak.classList.remove("playAnimBig");
-    streak.classList.remove("playAnimFail");
-    correctanswer.classList.remove("playAnimBig");
-    correctanswer.classList.add("playAnim");
-    streak.classList.add("playAnim");
-}
-
-    function NewRoster(totalCount) {
-    Id = Math.ceil(Math.random() * totalCount);
-    console.log(Id);
-    AddHeroRender(Id);
-    console.log(correctanswer, incorrectanswer)
-    document.getElementById('btn1').style.visibility = "visible";
-    document.getElementById('CorrectText').style.visibility = "hidden";
-    document.getElementById('ButtonRetry').style.visibility = "hidden";
-    document.getElementById('heroname').value = '';
-    document.getElementById('heroname').innerHTML = '';
-    heroinput = "";
-        correctanswer.classList.add("playAnim");
-    streak.classList.add("playAnim");
-    incorrectanswer.classList.add("playAnim");
-}
-
-  </script>
+    </tr>
+  </div>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script type="text/javascript" src="index.js"></script>
+  <script type="text/javascript" src="aos.js"></script>
 </body>
+
 </html>

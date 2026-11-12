@@ -9,7 +9,12 @@
     "name": "Abrams",
     "images": {
       "selection_image": "images/ingame/Abrams_Render.png"
-    }
+    },
+    "hint": [
+      "Starts with A",
+      "Test",
+      "Another Test"
+    ]
   },
   {
     "name": "Apollo",
