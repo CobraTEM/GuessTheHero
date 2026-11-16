@@ -3,6 +3,13 @@ const menumusic = new Audio("audio/music_brawl_draft_95bpm.mp3");
 menumusic.play();
 menumusic.volume = 0.3;
 
+menumusic.addEventListener('ended', function () {
+  this.currentTime = 0;
+  this.play();
+}, false);
+
+
+
 const rosteraudioArray = ["audio/music_stinger_ks_01.mp3", "audio/music_stinger_ks_02.mp3", "audio/music_stinger_ks_03.mp3",
   "audio/music_stinger_ks_04.mp3", "audio/music_stinger_ks_05.mp3", "audio/music_stinger_ks_06.mp3",
   "audio/music_stinger_ks_07.mp3", "audio/music_stinger_ks_08.mp3", "audio/music_stinger_ks_09.mp3",
@@ -20,6 +27,8 @@ const streak = document.getElementById("Val3");
 
 
 let streakinternal = 0; // Streak Counter Internal
+let correctinternal = 0; // correct Counter Internal
+let incorrectinternal = 0; // incorrect Counter Internal
 
 // Hero Input Bar ///////////////////////////////////////
 const heroName = document.querySelector(".HeroBar");
@@ -62,8 +71,8 @@ let hardmodebut = document.getElementById('btnhard');
 
 hardmodebut.addEventListener('click', event => {
   console.log('button clicked');
-  if(attempts == 3)
-  hardmode();
+  if (attempts == 3)
+    hardmode();
 });
 
 // leave it
@@ -112,8 +121,17 @@ async function AddHeroRender(Id) {
 }
 
 var checks = 0;
+let timeoutID;
+
+
+let death = new Audio("audio/music_stinger_player_death.mp3");
+death.volume = 0.3;
+let respawn = new Audio("audio/music_stinger_player_respawn.mp3");
+
+
 
 async function CheckHero(Id, heroinput, check) {
+
 
   try {
     document.getElementById('CorrectText').style.visibility = "visible";
@@ -127,27 +145,35 @@ async function CheckHero(Id, heroinput, check) {
     console.log(check);
 
     var gone = 0;
+    const firstblood = new Audio(rosteraudioArray[streakinternal]);
+    firstblood.volume = 0.5;
 
-    var death = new Audio("audio/music_stinger_player_death.mp3");
-    var firstblood = new Audio(rosteraudioArray[streakinternal]);
-    var respawn = new Audio("audio/music_stinger_player_respawn.mp3");
 
     if (hardmodesetting == 1) {
       checker.disabled = true;
       if (heroinput.localeCompare(hero[Id].name, undefined, { sensitivity: 'accent' }) === 0) {
         document.getElementById('btn1').style.visibility = "hidden";
-        menumusic.pause();
         let list = document.querySelector("#CorrectText");
 
         let out = `           <h2 class="CorrectText">Correct</h2>   `
         list.innerHTML = out;
+
+        firstblood.pause();
+        menumusic.pause();
+        respawn.pause();
         firstblood.play();
-        firstblood.volume = 0.5;
+        clearTime();
+        setTimeout(StartTimeout, 100);
+        death.pause();
+
+
         correctanswer.innerHTML++;
+        correctinternal += 1;
         streak.innerHTML++;
         streak.classList.add("playAnimBig");
         correctanswer.classList.add("playAnimBig");
         setTimeout(PlayAnimTag, 1000);
+
         if (streakinternal == 9) {
           streakinternal = 1;
         }
@@ -169,7 +195,6 @@ async function CheckHero(Id, heroinput, check) {
       }
       else {
         document.getElementById('btn1').style.visibility = "hidden";
-        menumusic.pause();
         let list = document.querySelector("#CorrectText");
 
         let out = `           <h2 class="IncorrectText">Incorrect</h2>   `
@@ -177,10 +202,12 @@ async function CheckHero(Id, heroinput, check) {
         gone = 1;
         checks = checks + 1;
         console.log(checks);
-        death.play();
+
+        menumusic.pause();
         respawn.pause();
         firstblood.pause();
-        death.volume = 0.5;
+        death.play();
+
         incorrectanswer.innerHTML++;
         streak.innerHTML = 0;
         if (streakinternal > 0) {
@@ -188,6 +215,7 @@ async function CheckHero(Id, heroinput, check) {
           setTimeout(PlayAnimTag, 1500);
         }
         streakinternal = 0;
+        incorrectinternal += 1;
 
 
 
@@ -197,14 +225,22 @@ async function CheckHero(Id, heroinput, check) {
       console.log("hardmode is off");
       if (heroinput.localeCompare(hero[Id].name, undefined, { sensitivity: 'accent' }) === 0) {
         document.getElementById('btn1').style.visibility = "hidden";
-        menumusic.pause();
         let list = document.querySelector("#CorrectText");
 
         let out = `           <h2 class="CorrectText">Correct</h2>   `
         list.innerHTML = out;
+
+        firstblood.pause();
+        menumusic.pause();
+        respawn.pause();
         firstblood.play();
-        firstblood.volume = 0.5;
+        clearTime();
+        setTimeout(StartTimeout, 100);
+        death.pause();
+
+
         correctanswer.innerHTML++;
+        correctinternal += 1;
         streak.innerHTML++;
         streak.classList.add("playAnimBig");
         correctanswer.classList.add("playAnimBig");
@@ -238,10 +274,12 @@ async function CheckHero(Id, heroinput, check) {
         gone = 1;
         checks = checks + 1;
         console.log(checks);
-        death.play();
+
+        menumusic.pause();
         respawn.pause();
         firstblood.pause();
-        death.volume = 0.5;
+        death.play();
+
         incorrectanswer.innerHTML++;
         streak.innerHTML = 0;
         if (streakinternal > 0) {
@@ -249,6 +287,7 @@ async function CheckHero(Id, heroinput, check) {
           setTimeout(PlayAnimTag, 1500);
         }
         streakinternal = 0;
+        incorrectinternal += 1;
 
 
 
@@ -301,12 +340,10 @@ async function CheckHero(Id, heroinput, check) {
       list.innerHTML = out;
     }
 
-   if(heroinput != "")
-   {
-    attempts -= 1;
-    console.log("Attempts Left:" + attempts);
-   }
-
+    if (heroinput != "") {
+      attempts -= 1;
+      console.log("Attempts Left:" + attempts);
+    }
 
   }
   catch (error) {
@@ -324,6 +361,21 @@ function PlayAnimTag() {
 
   correctanswer.classList.add("playAnim");
   streak.classList.add("playAnim");
+}
+
+function StartTimeout() {
+    timeoutID = setTimeout(PlayMenuMusic, 6000);
+}
+
+function clearTime() {
+    clearTimeout(timeoutID);
+    console.log("Time removed");
+}
+
+function PlayMenuMusic() {
+  menumusic.play();
+  menumusic.currentTime = 0.0;
+
 }
 
 function NewRoster() {
@@ -350,3 +402,8 @@ function NewRoster() {
   streak.classList.add("playAnim");
   incorrectanswer.classList.add("playAnim");
 }
+
+death.addEventListener('ended', function () {
+  menumusic.play();
+  menumusic.currentTime = 0.0;
+}, false);
