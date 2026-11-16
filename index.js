@@ -1,5 +1,9 @@
 
 const menumusic = new Audio("audio/music_brawl_draft_95bpm.mp3");
+const addedbon = new Audio("audio/ui_ranked_rankup_intra_01.mp3");
+
+
+addedbon.volume = 0.2;
 menumusic.play();
 menumusic.volume = 0.3;
 
@@ -7,7 +11,6 @@ menumusic.addEventListener('ended', function () {
   this.currentTime = 0;
   this.play();
 }, false);
-
 
 
 const rosteraudioArray = ["audio/music_stinger_ks_01.mp3", "audio/music_stinger_ks_02.mp3", "audio/music_stinger_ks_03.mp3",
@@ -69,6 +72,7 @@ let hardmodesetting = 0;
 
 let hardmodebut = document.getElementById('btnhard');
 
+
 hardmodebut.addEventListener('click', event => {
   console.log('button clicked');
   if (attempts == 3)
@@ -83,6 +87,13 @@ function startMainMusic() {
 
 
 function hardmode() {
+  let ButtonClickGen;
+  const hardmodebuttonclick = ["", "audio/ui_menu_press_big_01.mp3", "audio/ui_menu_press_big_02.mp3", "audio/ui_menu_press_big_03.mp3"];
+  ButtonClickGen = Math.ceil(Math.random() * 3); // Calc Button
+  const hardmodeclick = new Audio(hardmodebuttonclick[ButtonClickGen]);
+  hardmodeclick.volume = 0.3;
+  hardmodeclick.play();
+  console.log(ButtonClickGen);
   if (hardmodesetting == 0) {
     hardmodesetting = 1;
     document.getElementById('btnhard').style.backgroundImage = "url(images/hardmode_on.png)";
@@ -136,6 +147,9 @@ async function CheckHero(Id, heroinput, check) {
   try {
     document.getElementById('CorrectText').style.visibility = "visible";
 
+    let ButtonClickGen;
+    const hardmodebuttonclick = ["audio/ui_meepmop_01.mp3", "audio/ui_prematch_vote_01.mp3", "audio/ui_prematch_vote_02.mp3", "audio/ui_prematch_vote_03.mp3"];
+    ButtonClickGen = Math.ceil(Math.random() * 3); // Calc Button
 
     const response = await fetch("heroes.json");
     const hero = await response.json();
@@ -147,6 +161,17 @@ async function CheckHero(Id, heroinput, check) {
     var gone = 0;
     const firstblood = new Audio(rosteraudioArray[streakinternal]);
     firstblood.volume = 0.5;
+
+    if (heroinput === "") {
+      const hardmodeclick = new Audio(hardmodebuttonclick[0]);
+      hardmodeclick.volume = 0.1;
+      hardmodeclick.play();
+    }
+    else {
+      const hardmodeclick = new Audio(hardmodebuttonclick[ButtonClickGen]);
+      hardmodeclick.volume = 0.1;
+      hardmodeclick.play();
+    }
 
 
     if (hardmodesetting == 1) {
@@ -180,7 +205,7 @@ async function CheckHero(Id, heroinput, check) {
         else {
           streakinternal += 1;
         }
-
+        addedbon.play();
 
         gone = 1;
       }
@@ -251,6 +276,7 @@ async function CheckHero(Id, heroinput, check) {
         else {
           streakinternal += 1;
         }
+        addedbon.play();
 
 
         gone = 1;
@@ -298,7 +324,7 @@ async function CheckHero(Id, heroinput, check) {
     if (gone == 1) {
       let list2 = document.querySelector("#ButtonRetry");
 
-      let out = `<div  id="trig1" class="HeaderContainer">
+      let out = `<div  id="trig1" onclick="OnClickRetry()" onmouseover="AddSoundHover()" class="HeaderContainer">
                         <div class="HeaderOrangeBox"></div>
                             <h2 class="HeaderText">Continue</h2>
                      </div> `
@@ -364,12 +390,35 @@ function PlayAnimTag() {
 }
 
 function StartTimeout() {
-    timeoutID = setTimeout(PlayMenuMusic, 6000);
+  timeoutID = setTimeout(PlayMenuMusic, 6000);
 }
 
 function clearTime() {
-    clearTimeout(timeoutID);
-    console.log("Time removed");
+  clearTimeout(timeoutID);
+  console.log("Time removed");
+}
+
+function AddSoundHover()
+{
+      let ButtonClickGen;
+const rosteraudioArray2 = ["audio/ui_roster_card_hover_01.mp3", "audio/ui_roster_card_hover_02.mp3", "audio/ui_roster_card_hover_03.mp3", 
+  "audio/ui_roster_card_hover_04.mp3", "audio/ui_roster_card_hover_05.mp3", "audio/ui_roster_card_hover_06.mp3", 
+  "audio/ui_roster_card_hover_07.mp3", "audio/ui_roster_card_hover_08.mp3", "audio/ui_roster_card_hover_09.mp3", 
+  "audio/ui_roster_card_hover_10.mp3"];  
+    ButtonClickGen = Math.ceil(Math.random() * 9); // Calc Button
+  const hardmodeclick = new Audio(rosteraudioArray2[ButtonClickGen]);
+  hardmodeclick.volume = 0.3;
+  hardmodeclick.play();
+}
+
+function OnClickRetry()
+{
+ let ButtonClickGen;
+  const hardmodebuttonclick = ["", "audio/ui_menu_press_big_01.mp3", "audio/ui_menu_press_big_02.mp3", "audio/ui_menu_press_big_03.mp3"];
+  ButtonClickGen = Math.ceil(Math.random() * 3); // Calc Button
+  const hardmodeclick = new Audio(hardmodebuttonclick[ButtonClickGen]);
+  hardmodeclick.volume = 0.3;
+  hardmodeclick.play();
 }
 
 function PlayMenuMusic() {
