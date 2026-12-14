@@ -1,0 +1,84 @@
+name: CI - checker (C + Docker + Kubernetes)
+
+on:
+  push:
+    paths:
+      - "checker.c"
+      - "Dockerfile"
+      - ".dockerignore"
+      - "test_c.sh"
+      - "k8s/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "checker.c"
+      - "Dockerfile"
+      - ".dockerignore"
+      - "test_c.sh"
+      - "k8s/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+jobs:
+  test-checker:
+    name: Build and test checker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile checker.c with warnings as errors
+        run: gcc -std=c11 -O2 -Wall -Wextra -Werror -o /tmp/checker checker.c
+
+      - name: Run test_c.sh (builds the image and checks the output)
+        run: |
+          chmod +x test_c.sh
+          ./test_c.sh
+        env:
+          CHECKER_IMAGE: deadlock-checker:ci
+          RUNS: "10"
+
+  test-k8s-job:
+    name: Run job.yaml in a kind cluster
+    runs-on: ubuntu-latest
+    needs: test-checker
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t deadlock-checker:latest .
+
+      - name: Create kind cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: deadlock
+
+      - name: Load image into the cluster
+        run: kind load docker-image deadlock-checker:latest --name deadlock
+
+      - name: Validate cronjob.yaml against the API server
+        run: kubectl apply --dry-run=server -f k8s/cronjob.yaml
+
+      - name: Run the Job and wait for it to finish
+        run: |
+          kubectl apply -f k8s/job.yaml
+          kubectl wait --for=condition=complete job/deadlock-checker --timeout=120s
+
+      - name: Check the Job printed a Deadlock hero
+        run: |
+          out=$(kubectl logs job/deadlock-checker)
+          echo "Job output: '$out'"
+          mapfile -t ROSTER < <(sed -n '/heroes\[\] *= *{/,/};/p' checker.c | grep -o '"[^"]*"' | tr -d '"')
+          for h in "${ROSTER[@]}"; do
+            [[ "$h" == "$out" ]] && { echo "OK: '$out' is in the roster"; exit 0; }
+          done
+          echo "FAIL: '$out' is not in the checker.c roster"
+          exit 1
+
+      - name: Debug info on failure
+        if: failure()
+        run: |
+          kubectl describe job/deadlock-checker || true
+          kubectl get pods -o wide || true
+          kubectl logs -l app=deadlock-checker --tail=50 || true

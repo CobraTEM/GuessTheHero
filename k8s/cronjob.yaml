@@ -1,0 +1,50 @@
+# Scheduled Kubernetes CronJob: picks a new hero every 5 minutes.
+#   kubectl apply -f k8s/cronjob.yaml
+#   kubectl get jobs -l app=deadlock-checker-cron
+#   kubectl logs job/<job-name>
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: deadlock-checker-cron
+  labels:
+    app: deadlock-checker-cron
+spec:
+  schedule: "*/5 * * * *"         # every 5 minutes
+  timeZone: "Europe/Berlin"
+  concurrencyPolicy: Forbid        # never run two pickers at once
+  startingDeadlineSeconds: 120
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    metadata:
+      labels:
+        app: deadlock-checker-cron
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 60
+      template:
+        metadata:
+          labels:
+            app: deadlock-checker-cron
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+          containers:
+            - name: checker
+              image: deadlock-checker:latest
+              imagePullPolicy: IfNotPresent
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 8Mi
+                limits:
+                  cpu: 100m
+                  memory: 32Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]

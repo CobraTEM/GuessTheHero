@@ -1,0 +1,55 @@
+name: CI - website (Express server)
+
+on:
+  push:
+    paths:
+      - "server.js"
+      - "package.json"
+      - "package-lock.json"
+      - "views/**"
+      - "checker.c"
+      - "Dockerfile"
+      - "test_server.sh"
+      - ".github/workflows/ci-website.yml"
+  pull_request:
+    paths:
+      - "server.js"
+      - "package.json"
+      - "package-lock.json"
+      - "views/**"
+      - "checker.c"
+      - "Dockerfile"
+      - "test_server.sh"
+      - ".github/workflows/ci-website.yml"
+  workflow_dispatch:
+
+jobs:
+  test-server:
+    name: Test server and hero checker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Check server.js syntax
+        run: node --check server.js
+
+      - name: Build checker image
+        run: docker build -t deadlock-checker:latest .
+
+      - name: Run test_server.sh
+        run: |
+          chmod +x test_server.sh
+          ./test_server.sh
+        env:
+          SKIP_BUILD: "1"
+          CHECKER_IMAGE: deadlock-checker:latest
+          PORT: "3100"

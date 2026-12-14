@@ -1,0 +1,3 @@
+# Only checker.c is needed to build the image
+*
+!checker.c

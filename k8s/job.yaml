@@ -1,0 +1,41 @@
+# One-off Kubernetes Job: runs the checker container once and prints a hero name.
+#   kubectl apply -f k8s/job.yaml
+#   kubectl logs job/deadlock-checker
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: deadlock-checker
+  labels:
+    app: deadlock-checker
+spec:
+  backoffLimit: 2                # retry a failed pod at most twice
+  activeDeadlineSeconds: 60      # give up if the job runs longer than a minute
+  ttlSecondsAfterFinished: 600   # clean the finished job up after 10 minutes
+  template:
+    metadata:
+      labels:
+        app: deadlock-checker
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+      containers:
+        - name: checker
+          image: deadlock-checker:latest
+          # Locally built image (kind/minikube): don't try to pull from a registry.
+          # Change to Always / IfNotPresent with a registry path if you push the image.
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 10m
+              memory: 8Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

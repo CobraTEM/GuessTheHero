@@ -30,7 +30,6 @@ const correctanswer = document.getElementById("Val2");
 const streak = document.getElementById("Val3");
 /// Display Counter /////////////////////////////////////
 
-
 let streakinternal = 0; // Streak Counter Internal
 let correctinternal = 0; // correct Counter Internal
 let incorrectinternal = 0; // incorrect Counter Internal
@@ -70,7 +69,6 @@ checker.addEventListener('click', event => {
 // Checker //
 let hardmodesetting = 0;
 
-
 let hardmodebut = document.getElementById('btnhard');
 
 
@@ -93,9 +91,10 @@ async function getStringFromServer() {
   heroguesser = data.message;
   console.log(heroguesser);
   
+  
         let list = document.querySelector("#Predict");
 
-        let out = `           <h2 class="PredictText">Hero Guesser: ${data.message}</h2>   `
+        let out = `           <h2 id="Valve1" class="PredictText">Hero Guesser: ${data.message}</h2>   `
         list.innerHTML = out;
         console.log("New Hero is: ",data.message);
 }
@@ -221,17 +220,6 @@ async function CheckHero(Id, heroinput, check) {
         addedbon.play();
 
         gone = 1;
-
-        
-        if(heroguesser == hero[Id].name)
-        {
-          console.log("Hero Guesser was true!");
-          guesser + 1;
-        }
-        else
-        {
-          console.log("Hero Guesser was wrong!");
-        }
       }
       else if (heroinput === "") {
         let list = document.querySelector("#CorrectText");
@@ -265,19 +253,6 @@ async function CheckHero(Id, heroinput, check) {
         }
         streakinternal = 0;
         incorrectinternal += 1;
-
-        if(heroguesser == hero[Id].name)
-        {
-          console.log("Hero Guesser was true!");
-          guesser + 1;
-        }
-        else
-        {
-          console.log("Hero Guesser was wrong!");
-        }
-
-
-
       }
     }
     else if (hardmodesetting == 0) {
@@ -314,15 +289,6 @@ async function CheckHero(Id, heroinput, check) {
 
 
         gone = 1;
-
-        if(heroguesser == hero[Id].name)
-        {
-          console.log("Hero Guesser was true!");
-        }
-        else
-        {
-          console.log("Hero Guesser was wrong!");
-        }
       }
       else if (heroinput === "") {
         let list = document.querySelector("#CorrectText");
@@ -358,21 +324,25 @@ async function CheckHero(Id, heroinput, check) {
         streakinternal = 0;
         incorrectinternal += 1;
 
-        if(heroguesser == hero[Id].name)
-        {
-          console.log("Hero Guesser was true!");
-        }
-        else
-        {
-          console.log("Hero Guesser was wrong!");
-        }
-
-
       }
     }
 
 
     if (gone == 1) {
+
+        if(heroguesser == hero[Id].name)
+        {
+          console.log("Hero Guesser was true!");
+          guesser + 1;
+          document.getElementById("Valve1").classList.add("playAnimBig2");
+        }
+        else
+        {
+          console.log("Hero Guesser was wrong!");
+          document.getElementById("Valve1").classList.add("playAnimFail2");
+        }
+
+
       let list2 = document.querySelector("#ButtonRetry");
 
       let out = `<div  id="trig1" onclick="OnClickRetry()" onmouseover="AddSoundHover()" class="HeaderContainer">
